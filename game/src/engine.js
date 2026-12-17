@@ -86,6 +86,12 @@ export class ShopkeepersGame {
         this.score += 100 + (this.combo - 1) * 25;
         this.popAt.set(diff.target, performance.now());
         this.toast = diff.story;
+        // Streak reward: every fifth find in a row earns a hint back
+        // (capped), so a careful run never runs dry mid-scene.
+        if (this.combo % 5 === 0 && this.hintsLeft < 3) {
+          this.hintsLeft += 1;
+          this.toast += '  Streak bonus: +1 hint!';
+        }
         this.toastUntil = performance.now() + 3600;
         if (this.hintTarget === diff.target) this.hintTarget = null;
         sfx.find(this.combo);
